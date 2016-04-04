@@ -148,4 +148,4 @@ Hidden props are all booleans. They default to false.
 
 ## Known Issues
 
-Since React Native doesn't currently support percentages we have to rely on using React Native's `onlayout` to pass the width of the parent to the child. This causes layouts to be a bit slow, because the child has to wait for the parent to layout and then rerender. Hopefully this problem is resolved in the future.[Facebook does seem to be working on it, but it is not a high priority.](https://github.com/facebook/css-layout/issues/147).
+Since React Native doesn't currently support percentages we have to rely on using React Native's `onlayout` to pass the width of the parent to the child. This causes layouts to be a bit slow, because the child has to wait for the parent to layout and then rerender. Hopefully this problem is resolved in the future. [Facebook does seem to be working on it, but it is not a high priority.](https://github.com/facebook/css-layout/issues/147).
