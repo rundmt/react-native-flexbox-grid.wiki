@@ -14,9 +14,9 @@ import {Row} from 'react-native-flexbox-grid';
 
 ### Props
 
-Row has two props.
+Row has two props. `size` and `nowrap`.
 
-#### Size
+#### size
 
 ```
 import {Column as Col, Row} from 'react-native-flexbox-grid';
@@ -35,7 +35,7 @@ import {Column as Col, Row} from 'react-native-flexbox-grid';
 </Row>
 ```
 
-`size` - Accepts a number. This number defines the number of columns in the `Row`. Similar to bootstrap, if you do not specify a number or you input the number 0 the `size` will defaults to 12. Since `size` accepts any javascript number, you can make your row contain pretty much any number of `Columns`.
+`size` - Accepts a number. This number defines the number of columns in the `Row`. If you do not specify a number or you input the number 0 the `size` will defaults to 12. Since `size` accepts any javascript number, you can make your row contain pretty much any number of `Columns`.
 
 #### nowrap
 
@@ -79,7 +79,73 @@ import {Row} from 'react-native-flexbox-grid';
 ```
 import {Column as Col, Row} from 'react-native-flexbox-grid';
 
-<Col sm={6} md={4} lg={3}>
-    <Text>First Column</Text>
-</Col>
+<Row size={12}>
+    <Col sm={6} md={4} lg={3}>
+        <Text>First Column</Text>
+    </Col>
+</Row>
 ```
+
+### Props
+
+Row has a two types of props. Column size props and hidden props.
+
+#### Column size props.
+
+```
+import {Column as Col, Row} from 'react-native-flexbox-grid';
+
+<Row size={12}>
+    <Col sm={6} md={4} lg={3}>
+        <Text>First Column</Text>
+    </Col>
+</Row>
+```
+
+There are currently three size props for `Column`. `sm`, `md`, and `lg`.
+
+The three size props refer to the screen sizes they are active on. 
+
+|Prop |Screen Size|Real World Device   |
+|---|---|---|
+|sm | < 768px   | Phone(iPhone)  |
+|md | > 768 > 1024px  | Normal Tablet(iPad)  |
+|lg | > 1024px  |  Big Tablet (iPad Pro)|
+
+Example: 
+
+```
+import {Column as Col, Row} from 'react-native-flexbox-grid';
+
+<Row size={12}>
+    <Col sm={6} md={4} lg={3}>
+        <Text>First Column</Text>
+    </Col>
+</Row>
+```
+
+On a phone the Column would take up 6 of 12 columns for 50% of the screen.
+On a normal tablet the Column would take up 4 of 12 columns for 33% of the screen.
+On a big tablet the Column would take up 3 of 12 columns for 33% of the screen.
+
+#### Hidden props.
+
+```
+import {Column as Col, Row} from 'react-native-flexbox-grid';
+
+<Row size={12}>
+    <Col smHidden>
+        <Text>First Column</Text>
+    </Col>
+</Row>
+```
+
+In this example the row and all of it's children will be hidden on small screens like phones, but it will appear on bigger screens like tablets.
+
+Every screen size has a hidden prop associated with it.
+
+Hidden props are all booleans. They default to false.
+
+## Known Issues
+
+Since React Native doesn't currently support percentages we have to rely on using React Native's `onlayout` to pass the width of the parent to the child. This causes layouts to be a bit slow, because the child has to wait for the parent to layout and then rerender. Hopefully this problem is resolved in the future.[Facebook does seem to be working on it, but it is not a high priority.](https://github.com/facebook/css-layout/issues/147).
