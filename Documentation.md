@@ -108,8 +108,8 @@ The three size props refer to the screen sizes they are active on.
 
 |Prop |Screen Size|Real World Device   |
 |---|---|---|
-|sm | < 768px   | Phone(iPhone)  |
-|md | > 768 > 1024px  | Normal Tablet(iPad)  |
+|sm | < 768px   | Phone (iPhone)  |
+|md | 768px -  1024px  | Normal Tablet (iPad)  |
 |lg | > 1024px  |  Big Tablet (iPad Pro)|
 
 Example: 
