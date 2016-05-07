@@ -35,7 +35,7 @@ import {Column as Col, Row} from 'react-native-flexbox-grid';
 </Row>
 ```
 
-`size` - Accepts a number. This number defines the number of columns in the `Row`. If you do not specify a number or you input the number 0 the `size` will defaults to 12. Since `size` accepts any javascript number, you can make your row contain pretty much any number of `Columns`.
+`size` - Accepts a number. This number defines the number of columns in the `Row`. If you do not specify a number or you input the number 0 the `size` will default to 12. Since `size` accepts any javascript number, you can make your row contain pretty much any number of `Columns`.
 
 #### nowrap
 
