@@ -148,4 +148,6 @@ Hidden props are all booleans. They default to false.
 
 ## Known Issues
 
-Since React Native doesn't currently support percentages we have to rely on using React Native's `onlayout` to pass the width of the parent to the child. This causes layouts to be a bit slow, because the child has to wait for the parent to layout and then rerender. Hopefully this problem is resolved in the future. [Facebook does seem to be working on it, but it is not a high priority.](https://github.com/facebook/css-layout/issues/147).
+For react-native 0.41 and earlier you muse use `react-native-flexbox-grid@0.2.0` or earlier.
+
+Since React Native before 0.41 and earlier doesn't support percentages we have to rely on using React Native's `onlayout` to pass the width of the parent to the child. This causes layouts to be a bit slow, because the child has to wait for the parent to layout and then rerender. This problem is resolved by using react native 0.42 and the `react-native-flexbox-grid@0.3.0` or later.
